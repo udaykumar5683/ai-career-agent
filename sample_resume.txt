@@ -1,0 +1,5 @@
+Jane Doe
+Email: jane@example.com
+Experience: 3 years in data analytics and dashboarding.
+Skills: Python, SQL, Power BI, Statistics, Machine Learning basics.
+Projects: Churn prediction model, marketing attribution dashboard.
