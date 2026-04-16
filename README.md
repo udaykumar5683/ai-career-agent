@@ -34,3 +34,17 @@ Production-ready browser-based career analysis platform built with Streamlit + C
 - `career_agent/` - Backend services and CrewAI orchestration
 - `tests/` - Unit tests with coverage threshold
 - `docs/` - Deployment guide, API config guide, user manual
+
+## Job Roles Rendering Update
+The "Job Roles" section has been updated to use modern, accessible HTML/CSS rendering instead of raw text output.
+- **Rendering Method**: Uses `st.markdown(..., unsafe_allow_html=True)` for all outputs.
+- **Components**:
+  - `.role-card`: Responsive container for job recommendations.
+  - `.role-tag`: Stylized badges for skills.
+  - `.role-meta`: Typography for secondary metadata (match score, level, salary).
+- **CSS Variables**:
+  - `--default-borderColor`: Border color for cards (light/dark adaptive).
+  - `--background-color`: Card background color (light/dark adaptive).
+  - `--secondary-text-color`: Text color for metadata (WCAG 2.1 AA compliant).
+- **Accessibility**: Added `role="article"` and `aria-label` to role cards, and `role="alert"` for empty states.
+- **Responsiveness**: Cards scale to 100% width on mobile (<640px) and are capped at 720px on desktop.

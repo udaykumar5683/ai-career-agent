@@ -1,12 +1,19 @@
 from __future__ import annotations
 
 import os
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 load_dotenv()
+
+# Set CrewAI storage to a local writable directory to avoid SQLite permission errors
+crewai_dir = os.path.join(tempfile.gettempdir(), ".crewai")
+os.environ["CREWAI_STORAGE_DIR"] = crewai_dir
+os.environ["CREWAI_DIR"] = crewai_dir
+os.makedirs(crewai_dir, exist_ok=True)
 
 
 @dataclass(frozen=True)

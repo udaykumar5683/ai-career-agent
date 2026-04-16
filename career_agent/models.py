@@ -15,6 +15,9 @@ class AnalysisResult:
     resume_improvements: str
     interview_prep: str
     market_insights: str
+    resume_name: str = ""
+    target_role: str = ""
+    match_score: int = 0
     generated_at: str = field(default_factory=lambda: datetime.utcnow().isoformat())
 
     def to_dict(self) -> dict[str, Any]:

@@ -49,6 +49,8 @@ class CareerAnalysisOrchestrator:
             tasks=[parse_task],
             process=Process.sequential,
             verbose=self.settings.verbose,
+            memory=False,
+            cache=False,
         )
         resume_result = self._kickoff_with_retry(parser_crew, fallback="Structured resume summary unavailable.")
         if isinstance(resume_result, str):
@@ -132,7 +134,14 @@ class CareerAnalysisOrchestrator:
 
     def _run_single_task(self, agent, description: str, expected_output: str, fallback: str) -> str:
         task = Task(agent=agent, description=description, expected_output=expected_output)
-        crew = Crew(agents=[agent], tasks=[task], process=Process.sequential, verbose=self.settings.verbose)
+        crew = Crew(
+            agents=[agent],
+            tasks=[task],
+            process=Process.sequential,
+            verbose=self.settings.verbose,
+            memory=False,
+            cache=False,
+        )
         result = self._kickoff_with_retry(crew, fallback=fallback)
         if isinstance(result, str):
             return result
